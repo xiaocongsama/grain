@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
+python-multipart
+jinja2
+aiosqlite
+aiomysql
+cryptography
+httpx
+pyyaml
+dashscope
+paho-mqtt>=2.1.0,<3
+qdrant-client

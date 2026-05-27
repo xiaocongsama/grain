@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vue-tsc *)",
+      "Bash(npx vite *)",
+      "Bash(.venv/Scripts/python.exe -m app.db.init_db)"
+    ]
+  }
+}

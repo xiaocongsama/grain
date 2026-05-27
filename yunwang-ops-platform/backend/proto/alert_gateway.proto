@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package yunwang.ops.gateway;
+
+// 5G/物联网网关侧通过 gRPC 流式上报告警，降低「发现慢」的延迟（相对轮询 REST）。
+service AlertIngest {
+  // 网关持续推送结构化告警，运维中枢实时入库与关联分析
+  rpc StreamAlerts(stream AlertEvent) returns (stream Ack);
+}
+
+message AlertEvent {
+  string device_id = 1;
+  string site_id = 2;
+  int64 ts_unix_ms = 3;
+  string severity = 4;   // INFO/WARN/CRIT
+  string metric_name = 5;
+  double metric_value = 6;
+  map<string, string> labels = 7;
+}
+
+message Ack {
+  bool accepted = 1;
+  string detail = 2;
+}
